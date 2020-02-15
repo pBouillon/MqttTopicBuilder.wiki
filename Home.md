@@ -5,10 +5,8 @@ Here are a bunch of resources to help you to use this package at its best.
 
 ### Content
 
-(🚧 This documentation is still in progress)
-
-- [Create brand new topics using the builder](#)
-- [`Topic` object usage](#)
+- [Create brand new topics using the `TopicBuilder`](https://github.com/pBouillon/MqttTopicBuilder/wiki/TopicBuilder)
+- [`Topic` object usage](#) (🚧 Work in progress)
 
 ### Contributions
 
