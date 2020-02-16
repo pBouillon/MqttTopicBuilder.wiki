@@ -26,6 +26,39 @@ Console.WriteLine(topic);
 // output: hello/GitHub
 ```
 
+### Constructors
+
+Here are the ways of creating your TopicBuilder:
+
+- `TopicBuilder(int maxLength = Topics.MaxDepth)`  
+  Where `maxLength` will be the maximum of staged topic that the builder will handle;
+- `TopicBuilder(string topicBase, int maxLength = Topics.MaxDepth)`  
+  Where `topicBase` will be an already built MQTT topic from which the builder will set its initial state and staging topics.
+
+### Attributes
+
+You can use several attributes to manage the builder:
+
+- `bool IsEmpty`  
+  Allows you to check whether any topic is staged or not;
+- `int Level`  
+  Allows you to fetch the depth of the topic;
+- `Queue<string> StagedTopics`  
+  Allows you to fetch the staged topics.
+
+### Methods
+
+The main methods are the following:
+
+- `TopicBuilder AddTopic(string topic)`  
+  Which allows you to add several staging topics using the fluent pattern;
+- `TopicBuilder AddWildcardSingleLevel()`  
+  Which adds a single level [wildcard](https://www.ibm.com/support/knowledgecenter/SSFKSJ_7.5.0/com.ibm.mq.javadoc.doc/WMQMQxrCClasses/wildcard.html) at the end of the topic;
+- `TopicBuilder AddWildcardMultiLevel()`  
+ Which adds a multi level [wildcard](https://www.ibm.com/support/knowledgecenter/SSFKSJ_7.5.0/com.ibm.mq.javadoc.doc/WMQMQxrCClasses/wildcard.html) at the end of the topic;
+- `Topic Build()`  
+  Which builds a [Topic](https://github.com/pBouillon/MqttTopicBuilder/wiki/Topic) from the staging topics.
+
 ### Macro commands
 
 [MQTT Wildcards](https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices/) are embedded in macros
