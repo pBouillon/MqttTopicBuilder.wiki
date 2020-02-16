@@ -5,6 +5,12 @@ Here are a bunch of resources to help you to use this package at its best.
 
 ### Content
 
+#### MQTT overview
+
+- [MQTT Topics explanations](https://github.com/pBouillon/MqttTopicBuilder/wiki/MQTT-Topics)
+
+#### MqttTopicBuilder documentation
+
 - [Create brand new topics using the `TopicBuilder`](https://github.com/pBouillon/MqttTopicBuilder/wiki/TopicBuilder)
 - [`Topic` object usage](https://github.com/pBouillon/MqttTopicBuilder/wiki/Topic)
 
