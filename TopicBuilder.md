@@ -58,6 +58,8 @@ The main methods are the following:
  Which adds a multi level [wildcard](https://www.ibm.com/support/knowledgecenter/SSFKSJ_7.5.0/com.ibm.mq.javadoc.doc/WMQMQxrCClasses/wildcard.html) at the end of the topic;
 - `Topic Build()`  
   Which builds a [Topic](https://github.com/pBouillon/MqttTopicBuilder/wiki/Topic) from the staging topics.
+- `void Clear()`  
+  Which will clear any `StagedTopics` and allow you to reuse the same object for other topics creation
 
 ### Macro commands
 
