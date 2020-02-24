@@ -18,7 +18,7 @@ Here are a bunch of resources to help you to use this package at its best.
 
 ##### Other resources
 
-- [Using MqttTopicBuilder` with other libraries]()
+- [Using `MqttTopicBuilder` with other libraries](https://github.com/pBouillon/MqttTopicBuilder/wiki/Integration-examples)
 
 ### Contributions
 
