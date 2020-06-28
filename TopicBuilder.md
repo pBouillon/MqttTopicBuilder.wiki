@@ -16,8 +16,8 @@ using MqttTopicBuilder;
 var builder = new TopicBuilder();
 
 // (2) Adding topic content
-builder.AddTopic("hello")
-    .AddTopic("GitHub");
+builder = builder.AddTopic("hello")
+             .AddTopic("GitHub");
 
 // (3) Generating the MQTT topic
 var topic = builder.Build();
@@ -30,36 +30,40 @@ Console.WriteLine(topic);
 
 Here are the ways of creating your TopicBuilder:
 
-- `TopicBuilder(int maxLength = Topics.MaxDepth)`  
-  Where `maxLength` will be the maximum of staged topic that the builder will handle;
-- `TopicBuilder(string topicBase, int maxLength = Topics.MaxDepth)`  
-  Where `topicBase` will be an already built MQTT topic from which the builder will set its initial state and staging topics.
+- `TopicBuilder(int maxLevel)`  
+  Where `maxLevel` will be the maximum of staged topic that the builder will handle;
+- `TopicBuilder()`  
+  Will build a topic builder with the property `MaxLevel` as its default maximum allowed value.
 
 ### Attributes
 
 You can use several attributes to manage the builder:
 
+- `bool IsAppendingAllowed`
+  Allows you to peek at the builder to check whether or not a topic can be added;
 - `bool IsEmpty`  
   Allows you to check whether any topic is staged or not;
-- `int Level`  
-  Allows you to fetch the depth of the topic;
-- `Queue<string> StagedTopics`  
-  Allows you to fetch the staged topics.
+- `int Levels`    
+  Allows you to fetch number of topics staged in the builder;
+- `int MaxLevel`  
+  Allows you to check how many topics can be held by the builder;
 
 ### Methods
 
 The main methods are the following:
 
 - `TopicBuilder AddTopic(string topic)`  
-  Which allows you to add several staging topics using the fluent pattern;
-- `TopicBuilder AddWildcardSingleLevel()`  
+  Which allows you to add a topic to the builder;
+- `TopicBuilder AddTopics(IEnumerable<string> topics)` or `TopicBuilder AddTopics(params string[] topics)`   
+  Which allows you to add several topics to the builder;
+- `TopicBuilder AddSingleLevelWildcard()`  
   Which adds a single level [wildcard](https://www.ibm.com/support/knowledgecenter/SSFKSJ_7.5.0/com.ibm.mq.javadoc.doc/WMQMQxrCClasses/wildcard.html) at the end of the topic;
-- `TopicBuilder AddWildcardMultiLevel()`  
+- `TopicBuilder AddMultiLevelWildcard()`  
  Which adds a multi level [wildcard](https://www.ibm.com/support/knowledgecenter/SSFKSJ_7.5.0/com.ibm.mq.javadoc.doc/WMQMQxrCClasses/wildcard.html) at the end of the topic;
 - `Topic Build()`  
-  Which builds a [Topic](https://github.com/pBouillon/MqttTopicBuilder/wiki/Topic) from the staging topics.
-- `void Clear()`  
-  Which will clear any `StagedTopics` and allow you to reuse the same object for other topics creation
+  Which builds a [Topic](https://github.com/pBouillon/MqttTopicBuilder/wiki/Topic) from the staging topics;
+- `void Clone()`  
+  Which will create a new `TopicBuilder` holding the same data as the current one.
 
 ### Macro commands
 
@@ -72,9 +76,9 @@ You can add any macro using the following:
 // Building "hello/+/Github/#" using macros
 var topic = new TopicBuilder()
     .AddTopic("hello")
-    .AddWildcardSingleLevel()  // Will add '+'
+    .AddSingleLevelWildcard()  // Will add '+'
     .AddTopic("GitHub")
-    .AddWildcardMultiLevel()   // Will add '#'
+    .AddMultiLevelWildcard()   // Will add '#'
     .Build();
 ```
 
@@ -83,7 +87,7 @@ var topic = new TopicBuilder()
 ```csharp
 // Building "hello/+/Github/#" using macros
 var topic = new TopicBuilder()
-    .AddWildcardMultiLevel()  // Add the multi level wildcard
+    .AddMultiLevelWildcard()  // Add the multi level wildcard
     .AddTopic("hello")        // Add a topic after the wildcard
     .Build();                 // Will throw an `IllegalTopicConstructionException`
 ```
@@ -110,11 +114,11 @@ var topic = new TopicBuilder()
 
 #### Adding wildcards without the macro
 
-Constants are defindes in `MqttTopicBuilder.MqttUtils` and you can manually add some:
+Constants are defined in `MqttTopicBuilder.Constants.Mqtt` and you can manually add some:
 
 ```csharp
 var topic = new TopicBuilder()
-    .AddTopic(Wildcards.MultiLevel)
+    .AddTopic(Mqtt.Wildcards.MultiLevel)
     .Build();
 ```
 
