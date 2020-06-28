@@ -26,6 +26,8 @@ Console.WriteLine(topic);
 // output: hello/GitHub
 ```
 
+> You can also setup dependency injection using your favorite container with the exposed `ITopicBuilder` interface
+
 ### Constructors
 
 Here are the ways of creating your TopicBuilder:
