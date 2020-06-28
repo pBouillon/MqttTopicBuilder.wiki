@@ -29,7 +29,7 @@ var options = new MqttClientOptionsBuilder()
 
 // Sending a message
 var mqttMessage = new MqttApplicationMessageBuilder()
-    .WithTopic(topic.Path)  // <- `.ToString()` will also work
+    .WithTopic(topic.Value)  // <- `.ToString()` will also work
     .WithPayload(message)
     .Build();
 
@@ -56,5 +56,5 @@ var client = new MqttClient(broker);
 client.Connect("MqttTopicBuilderId");
 
 // Sending a message
-client.Publish(topic.Path, Encoding.UTF8.GetBytes(message));  // <- `.ToString()` will also work
+client.Publish(topic.Value, Encoding.UTF8.GetBytes(message));  // <- `.ToString()` will also work
 ```
